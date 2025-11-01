@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.QuestionRecordMapper">
+    
+    <select id="getQuestionRecordByEid" resultType="com.ruoyi.system.domain.dto.QuestionRecordDTO">
+        SELECT
+            question_record.id,
+            question_record.question_id,
+            question_record.`options`,
+            `options`.options_description,
+            question.question_description
+        FROM
+            question_record,
+            `options`,
+             question
+        WHERE
+            question.id = question_record.question_id AND
+            question_record.question_id = `options`.question_id AND
+            question_record.`options` = `options`.options_num AND
+            question_record.questionnaire_num = #{code} AND
+            question_record.evaluation_id = #{id}
+        ORDER BY
+            question_record.`options` ASC
+    </select>
+    
+</mapper>

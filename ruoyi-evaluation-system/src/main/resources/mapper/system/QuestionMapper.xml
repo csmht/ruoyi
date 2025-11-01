@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.QuestionMapper">
+    
+
+    <select id="selectQuestionnaire" resultType="com.ruoyi.system.domain.Question">
+        SELECT DISTINCT
+            question.questionnaire_num,
+            question.create_time,
+            question.update_time,
+            question.`status`,
+            question.questionnaire_name
+        FROM
+            question
+    </select>
+</mapper>

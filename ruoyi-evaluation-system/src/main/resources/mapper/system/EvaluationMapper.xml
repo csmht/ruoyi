@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.EvaluationMapper">
+    
+    <select id="getQuestionnaireRecords" resultType="com.ruoyi.system.domain.dto.QuestionnaireRecordExportDTO">
+        SELECT
+            evaluation.id,
+            evaluation.score,
+            evaluation.phone,
+            evaluation.advice,
+            evaluation.questionnaire_num,
+            evaluation.create_time,
+            question_record.question_id,
+            `options`.options_description
+        FROM
+            evaluation
+                LEFT JOIN
+            (
+                question_record,
+		        `options`
+            )
+            ON
+                    evaluation.id = question_record.evaluation_id AND
+                    question_record.`options` = `options`.options_num AND
+                    question_record.question_id = `options`.question_id
+        WHERE
+            evaluation.questionnaire_num = #{code} AND
+            evaluation.canteen_id = #{canteenId}
+        ORDER BY
+            evaluation.id ASC,
+            `options`.options_num ASC
+    </select>
+    
+</mapper>
